@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Crop Disease Detection</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            background: url("https://images.unsplash.com/photo-1501004318641-b39e6451bec6") no-repeat center center/cover;
+            position: relative;
+            color: white;
+        }
+
+        /* Overlay */
+        body::before {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            top: 0;
+            left: 0;
+        }
+
+        .container {
+            position: relative;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100%;
+            padding: 60px;
+        }
+
+        /* LEFT */
+        .left {
+            max-width: 50%;
+        }
+
+        .left h1 {
+            font-size: 50px;
+            margin-bottom: 20px;
+        }
+
+        .left p {
+            font-size: 18px;
+            color: #ddd;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+
+        .btn-green {
+            background: #28a745;
+            color: white;
+        }
+
+        .btn-white {
+            background: white;
+            color: black;
+        }
+
+        /* CARD */
+        .card {
+            width: 500px;
+            max-width: 95%;
+            background: white;
+            color: black;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .card h2 {
+            margin-bottom: 5px;
+        }
+
+        .card p {
+            color: gray;
+            margin-bottom: 10px;
+        }
+
+        /* Upload Box (FIXED ALIGNMENT) */
+        .upload-box {
+            border: 2px dashed #ccc;
+            padding: 30px;
+            border-radius: 15px;
+            cursor: pointer;
+            margin: 20px auto;
+            width: 100%;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: #f9f9f9;
+            transition: 0.3s;
+        }
+
+        .upload-box:hover {
+            border-color: #28a745;
+            background: #eefaf1;
+            transform: scale(1.02);
+        }
+
+        .upload-box .icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .upload-box p {
+            margin: 0;
+            font-size: 15px;
+            color: #555;
+        }
+
+        /* Preview */
+        #preview {
+            display: none;
+            width: 100%;
+            margin-top: 10px;
+            border-radius: 10px;
+        }
+
+        /* Button */
+        .btn-submit {
+            background: #28a745;
+            color: white;
+            width: 100%;
+            margin-top: 20px;
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 16px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-submit:hover {
+            background: #218838;
+        }
+
+        /* Result */
+        .result {
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 10px;
+            background: #fdecea;
+            color: #c62828;
+        }
+
+        .confidence {
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- LEFT -->
+    <div class="left">
+        <h1>Crop Disease Detection</h1>
+        <p>
+            Detect plant diseases instantly. Improve crop health and maximize yield.
+        </p>
+
+    </div>
+
+    <!-- RIGHT CARD -->
+    <div class="card">
+        <h2>Scan Your Crop</h2>
+        <p>Upload leaf image</p>
+
+        <form action="/predict" method="post" enctype="multipart/form-data">
+
+            <!-- Hidden Input -->
+            <input type="file" id="fileInput" name="file" hidden required>
+
+            <!-- Upload Box -->
+            <label for="fileInput" class="upload-box">
+                <div class="icon">📷</div>
+                <p>Click to Upload Image</p>
+            </label>
+
+            <!-- Preview -->
+            <img id="preview">
+
+            <!-- Button -->
+            <button class="btn-submit" type="submit">Predict</button>
+        </form>
+
+        {% if prediction %}
+        <div class="result">
+            <strong>{{ prediction }}</strong>
+            <div class="confidence">Confidence: {{ confidence }}%</div>
+        </div>
+        {% endif %}
+    </div>
+
+</div>
+
+<!-- JS Preview -->
+<script>
+document.getElementById("fileInput").onchange = function(event) {
+    let reader = new FileReader();
+    reader.onload = function(){
+        let img = document.getElementById("preview");
+        img.src = reader.result;
+        img.style.display = "block";
+    }
+    reader.readAsDataURL(event.target.files[0]);
+};
+</script>
+
+</body>
+</html>
